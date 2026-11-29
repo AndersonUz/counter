@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluye · Milano → Santo Domingo</title>
+<meta name="description" content="Milano → Santo Domingo. 27 dic 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z' fill='%23ff6a55'/%3E%3C/svg%3E">
+<style>
+/* VOICE tender, one night sky that warms as it crosses the ocean
+   IDEA a thread of light flowing from a winter city to a Caribbean shore
+   PICTURE Milan's Duomo in cold blue on the left, palms and sea in coral on the right, a glowing ribbon between them filling day by day, a plane at its tip
+   COLOUR night navy fading from ice blue to coral and sun yellow, white light
+   TYPE Gloock display + Outfit
+   LAYOUT scene full width on top, big countdown under it, two clocks at the edges; phone keeps the scene and stacks numbers 2x2 */
+:root{--ice:#9fd3ff;--coral:#ff6a55;--sun:#ffd34d;--ink:#f4f7ff;--soft:#a9b6d6;--night:#070b1f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(90deg,#0a1433 0%,#0d1638 45%,#2a1636 75%,#3a1630 100%);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+main{min-height:100svh;display:grid;grid-template-rows:auto auto auto 1fr auto}
+header{text-align:center;padding:clamp(22px,4vw,44px) 16px 0}
+h1{font:400 clamp(48px,9vw,96px)/1 Gloock,Georgia,serif;margin:0;letter-spacing:-.02em;background:linear-gradient(90deg,var(--ice),#fff 45%,var(--coral) 80%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:8px 0 0;color:var(--soft);font-size:clamp(15px,2vw,18px);letter-spacing:.01em}
+.sub b{color:var(--ink);font-weight:600}
+.scene{position:relative;width:100%;max-width:1300px;margin:0 auto;aspect-ratio:1000/430}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,22px);max-width:820px;width:calc(100% - 32px);margin:clamp(4px,1vw,12px) auto 0}
+.unit{text-align:center;padding:14px 6px 12px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(4px)}
+.n{display:block;font:400 clamp(40px,8vw,84px)/1 Gloock,Georgia,serif;font-variant-numeric:tabular-nums}
+.unit:first-child .n{color:var(--sun)}
+.l{display:block;margin-top:6px;font-size:13px;color:var(--soft);letter-spacing:.02em}
+.msg{text-align:center;margin:18px auto 0;padding:0 16px;font-size:clamp(16px,2.2vw,20px);max-width:44ch;min-height:2em}
+.clocks{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px max(5vw,16px) 26px;align-self:end}
+.clock{display:flex;flex-direction:column}
+.clock.r{text-align:right;align-items:flex-end}
+.clock .t{font:400 clamp(26px,4vw,36px)/1 Gloock,Georgia,serif;font-variant-numeric:tabular-nums}
+.clock .c{font-size:13px;color:var(--soft)}
+.clock .w{font-size:13px}
+.clock:first-child .t{color:var(--ice)}.clock.r .t{color:var(--coral)}
+.mid{align-self:center;font-size:13px;color:var(--soft);text-align:center;flex:1 1 160px}
+.stars circle{animation:tw 4s ease-in-out infinite}
+.flow{stroke-dasharray:2 14;animation:fl 1.6s linear infinite}
+.wave{animation:wv 6s ease-in-out infinite alternate}
+.done .unit{border-color:rgba(255,211,77,.5)}
+@keyframes tw{50%{opacity:.25}}
+@keyframes fl{to{stroke-dashoffset:-32}}
+@keyframes wv{to{transform:translateX(-30px)}}
+@media(prefers-reduced-motion:reduce){.stars circle,.flow,.wave{animation:none}}
+@media(max-width:600px){.count{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{aspect-ratio:1000/560}.mid{order:3;flex-basis:100%}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Fluye</h1>
+    <p class="sub"><b>Milano</b> → <b>Santo Domingo</b> · 27.12.2026</p>
+  </header>
+
+  <div class="scene">
+    <svg id="sc" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Una línea de luz que va de Milán a Santo Domingo">
+      <defs>
+        <linearGradient id="rib" x1="0" x2="1">
+          <stop offset="0" stop-color="#9fd3ff"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".8" stop-color="#ff6a55"/><stop offset="1" stop-color="#ffd34d"/>
+        </linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#ffd34d"/><stop offset="1" stop-color="#ff6a55" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moonG"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#9fd3ff" stop-opacity="0"/></radialGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g class="stars" id="stars"></g>
+      <!-- Milano: luna + Duomo -->
+      <circle cx="120" cy="80" r="60" fill="url(#moonG)" opacity=".5"/>
+      <circle cx="120" cy="80" r="18" fill="#e8f4ff"/>
+      <g fill="#162a5c">
+        <rect x="20" y="300" width="230" height="62" rx="2"/><path d="M0 362 H330 V368 H0z" opacity=".7"/>
+        <path id="duomo" d="M40 300 V230 h10 v-30 l5 -25 l5 25 v30 h10 v-20 l5 -20 l5 20 v20 h12 v-40 l6 -35 l6 35 v40 h14 v-55 l8 -50 l8 50 v55 h14 v-40 l6 -35 l6 35 v40 h12 v-20 l5 -20 l5 20 v20 h10 v-30 l5 -25 l5 25 v30 h10 V300z"/>
+      </g>
+      <path d="M128 180 l4 -38 l4 38z" fill="#ffd34d"/>
+      <g fill="#9fd3ff" opacity=".55">
+        <rect x="60" y="250" width="6" height="14" rx="3"/><rect x="92" y="240" width="6" height="16" rx="3"/><rect x="129" y="225" width="6" height="18" rx="3"/><rect x="166" y="240" width="6" height="16" rx="3"/><rect x="198" y="250" width="6" height="14" rx="3"/>
+      </g>
+      <g fill="#fff" opacity=".7" id="snow"></g>
+      <text x="135" y="400" text-anchor="middle" fill="#9fd3ff" font-family="Outfit" font-size="18" font-weight="600">Milano</text>
+
+      <!-- Santo Domingo: sol, mar, palmas -->
+      <circle cx="880" cy="250" r="90" fill="url(#sunG)" opacity=".7"/>
+      <circle cx="880" cy="250" r="34" fill="#ffd34d"/>
+      <g class="wave"><path d="M700 330 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V430 H700z" fill="#0f8f96"/></g>
+      <path d="M700 350 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 V430 H700z" fill="#0a6b74"/>
+      <g fill="#1d0f22">
+        <path d="M790 352 q6 -60 -6 -110 l6 -2 q14 50 6 112z"/>
+        <path d="M786 244 q-30 -10 -52 8 q24 -6 50 -2 q-22 10 -28 32 q16 -20 32 -26 q-2 22 8 38 q-2 -22 0 -40 q18 8 30 26 q-6 -20 -26 -32 q24 -4 46 8 q-18 -18 -48 -12 z"/>
+        <path d="M930 356 q-2 -50 14 -92 l6 2 q-12 42 -12 90z"/>
+        <path d="M948 266 q-26 -14 -50 0 q24 -2 46 4 q-20 8 -24 28 q12 -16 28 -22 q0 18 10 32 q-4 -18 -2 -34 q16 6 26 22 q-4 -18 -22 -28 q22 -2 40 10 q-14 -16 -40 -14 z"/>
+      </g>
+      <text x="860" y="400" text-anchor="middle" fill="#ffd34d" font-family="Outfit" font-size="18" font-weight="600">Santo Domingo</text>
+
+      <!-- la ruta -->
+      <path id="route" d="M150 190 C 330 40, 520 60, 600 150 S 760 300, 860 230" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/>
+      <path id="routeFlow" d="M150 190 C 330 40, 520 60, 600 150 S 760 300, 860 230" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" class="flow"/>
+      <path id="lit" d="M150 190 C 330 40, 520 60, 600 150 S 760 300, 860 230" fill="none" stroke="url(#rib)" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+      <g id="days"></g>
+      <g id="plane" filter="url(#glow)"><path d="M-16 -2 l20 0 l8 -12 l5 0 l-4 12 l9 0 l4 -5 l3 0 l-2 7 l2 7 l-3 0 l-4 -5 l-9 0 l4 12 l-5 0 l-8 -12 l-20 0z" fill="#fff"/></g>
+      <circle cx="150" cy="190" r="7" fill="#9fd3ff"/>
+      <g id="heart"><path d="M860 246 s-16 -10 -16 -21 a8 8 0 0 1 16 -2 a8 8 0 0 1 16 2 c0 11 -16 21 -16 21z" fill="#ff6a55"/></g>
+    </svg>
+  </div>
+
+  <section class="count" id="count" aria-live="polite">
+    <div class="unit"><span class="n" id="d">00</span><span class="l">días · giorni</span></div>
+    <div class="unit"><span class="n" id="h">00</span><span class="l">horas · ore</span></div>
+    <div class="unit"><span class="n" id="m">00</span><span class="l">minutos · minuti</span></div>
+    <div class="unit"><span class="n" id="s">00</span><span class="l">segundos · secondi</span></div>
+  </section>
+  <p class="msg" id="msg"></p>
+
+  <footer class="clocks">
+    <div class="clock"><span class="c">Milano</span><span class="t" id="tMil">--:--</span><span class="w" id="wMil"></span></div>
+    <div class="mid" id="mid"></div>
+    <div class="clock r"><span class="c">Santo Domingo</span><span class="t" id="tSdq">--:--</span><span class="w" id="wSdq"></span></div>
+  </footer>
+</main>
+
+<script>
+{
+// Ajusta aquí las fechas si cambia algo
+const START=new Date('2026-11-27T00:00:00-04:00');   // día en que compramos los vuelos
+const DEPART=new Date('2026-12-27T10:20:00+01:00');  // sale de Malpensa
+const ARRIVE=new Date('2026-12-27T20:10:00-04:00');  // llega a Las Américas
+const LEAVE=new Date('2027-01-04T22:05:00-04:00');   // vuelo de regreso
+
+const $=id=>document.getElementById(id);
+const route=$('route'),lit=$('lit'),plane=$('plane');
+const L=route.getTotalLength();
+lit.style.strokeDasharray=L;
+
+// estrellas y nieve
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('stars').innerHTML=Array.from({length:70},()=>`<circle cx="${(rnd()*1000).toFixed(1)}" cy="${(rnd()*300).toFixed(1)}" r="${(rnd()*1.4+.3).toFixed(2)}" fill="#fff" style="animation-delay:${(rnd()*4).toFixed(2)}s;opacity:${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+$('snow').innerHTML=Array.from({length:26},()=>`<circle cx="${(20+rnd()*230).toFixed(1)}" cy="${(170+rnd()*130).toFixed(1)}" r="${(rnd()*1.6+.6).toFixed(2)}"/>`).join('');
+
+// un punto por cada día del camino
+const total=Math.ceil((ARRIVE-START)/864e5);
+const dots=[];
+for(let i=1;i<total;i++){const p=route.getPointAtLength(L*i/total);dots.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" data-i="${i}"/>`)}
+$('days').innerHTML=dots.join('');
+const dotEls=[...$('days').children];
+
+const pad=n=>String(n).padStart(2,'0');
+const fmt=(tz)=>new Intl.DateTimeFormat('es-DO',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+const wx=(tz,loc)=>new Intl.DateTimeFormat(loc,{timeZone:tz,weekday:'long',day:'numeric',month:'short'}).format(new Date());
+
+const place=f=>{
+  f=Math.max(0,Math.min(1,f));
+  lit.style.strokeDashoffset=L*(1-f);
+  const a=route.getPointAtLength(L*f),b=route.getPointAtLength(Math.min(L,L*f+1));
+  const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  plane.setAttribute('transform',`translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+  const passed=Math.floor(f*total);
+  dotEls.forEach(d=>d.setAttribute('fill',+d.dataset.i<=passed?'#ffd34d':'rgba(255,255,255,.25)'));
+  return Math.min(passed,total-1);
+};
+
+const tick=()=>{
+  const now=new Date();
+  let left=ARRIVE-now;
+  $('tMil').textContent=fmt('Europe/Rome');$('tSdq').textContent=fmt('America/Santo_Domingo');
+  $('wMil').textContent=wx('Europe/Rome','it-IT');$('wSdq').textContent=wx('America/Santo_Domingo','es-DO');
+  if(left>0){
+    const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
+    $('d').textContent=pad(d);$('h').textContent=pad(h);$('m').textContent=pad(m);$('s').textContent=pad(s);
+    let msg;
+    if(now>=DEPART){msg='Ya va volando. Sta volando verso di te.'}
+    else if(d===0){msg='Hoy es el día. Oggi è il giorno.'}
+    else if(d<7){msg='Ya casi. Quasi ci siamo.'}
+    else{msg='Cada día que pasa, la luz avanza un poquito. Ogni giorno la luce va un po’ più avanti.'}
+    $('msg').textContent=msg;
+    // antes de salir avanza con los días; en el vuelo recorre el último tramo
+    const pre=(Math.min(now,DEPART)-START)/(DEPART-START)*0.9;
+    const fly=now>=DEPART?(now-DEPART)/(ARRIVE-DEPART)*0.1:0;
+    const lit=place(pre+fly);
+    $('mid').textContent=`${total-1-lit} puntos de luz por encender · luci da accendere`;
+  }else{
+    document.body.classList.add('done');
+    place(1);
+    if(now<LEAVE){
+      const t=Math.floor((now-ARRIVE)/864e5)+1;
+      $('d').textContent=pad(t);[...$('count').children].slice(1).forEach(u=>u.style.display='none');$('count').style.gridTemplateColumns='minmax(0,260px)';$('count').style.justifyContent='center';
+      $('msg').textContent='Estás aquí. Sei qui.';
+      $('mid').textContent=`Día ${t} juntos · giorno ${t} insieme`;
+      $('count').firstElementChild.querySelector('.l').textContent='día juntos · giorno insieme';
+    }else{
+      $('msg').textContent='Gracias por venir. Grazie di essere venuta. La próxima vez, más.';
+      $('mid').textContent='';
+    }
+  }
+};
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
